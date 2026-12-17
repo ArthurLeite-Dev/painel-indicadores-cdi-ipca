@@ -46,3 +46,10 @@
 - **Coerência com o design (problema):** o design trata resposta ilegível como falha da fonte, e a infraestrutura tratava como erro interno.
 - **Reaproveitamento do código (problema):** o documento dizia que as Lambdas eram o código local, mas o armazenamento local é em memória e não há chamada HTTP.
 - **Custo (atenção):** os valores são estimativa e precisam ser conferidos na calculadora da AWS.
+
+## Etapa 8: deploy
+
+- **Item 5 do PDF (ok):** sequência em homologação com preparar, publicar e verificar, critério para voltar à versão anterior e checagem que separa falha da fonte de problema na versão.
+- **Volta à versão anterior (problema):** o alias só desfaz o código das Lambdas. Uma mudança no template, como tabela, parâmetro ou página do painel, não volta trocando o alias.
+- **Checagem com exemplos (problema):** o plano não dizia como a Lambda recebe a resposta gravada no lugar da fonte.
+- **Tabela da infraestrutura (problema):** a linha da consulta citava chamada HTTP à fonte, mas a consulta não chama a fonte.
