@@ -1,82 +1,76 @@
-"""Consulta: último valor válido e status de cada série, calculados na hora."""
-
-from .regras import cdi_referencia_esperada, ipca_proxima_divulgacao
+from .regras import proxima_divulgacao_do_ipca, referencia_esperada_do_cdi
 
 
 def consultar(armazenamento, data_atual):
-    """Devolve, por série, valor, unidade, referência, status e um detalhe do status."""
     return {
-        "cdi": _situacao_cdi(armazenamento, data_atual),
-        "ipca": _situacao_ipca(armazenamento, data_atual),
+        "cdi": situacao_do_cdi(armazenamento, data_atual),
+        "ipca": situacao_do_ipca(armazenamento, data_atual),
     }
 
 
-def _base(armazenamento, serie):
-    ultima = armazenamento.ultima_observacao(serie)
+def situacao_do_cdi(armazenamento, data_atual):
+    ultima = armazenamento.ultima_observacao("cdi")
     if ultima is None:
-        return None, {
-            "valor": None,
-            "unidade": None,
-            "referencia": None,
-            "status": "sem dados",
-            "detalhe": "nenhuma observação válida guardada",
-        }
-    return ultima, {
-        "valor": ultima["valor"],
-        "unidade": ultima["unidade"],
-        "referencia": ultima["referencia"],
-    }
+        return sem_dados()
 
-
-def _situacao_cdi(armazenamento, data_atual):
-    ultima, situacao = _base(armazenamento, "cdi")
-    if ultima is None:
-        return situacao
-
-    # Regra 3: atrasado quando a referência esperada no dia da coleta não chegou.
-    esperada = cdi_referencia_esperada(data_atual)
+    esperada = referencia_esperada_do_cdi(data_atual)
+    # Atrasado quando a referência esperada para o dia não chegou.
     if ultima["referencia"] >= esperada:
-        situacao["status"] = "atualizado"
-        situacao["detalhe"] = f"referência esperada {esperada} recebida"
+        status = "atualizado"
+        detalhe = f"referência esperada {esperada} recebida"
     else:
-        situacao["status"] = "atrasado"
-        situacao["detalhe"] = f"referência esperada {esperada} não chegou; " + _motivo_atraso(
-            armazenamento, "cdi", data_atual.isoformat()
-        )
-    return _com_conflitos(armazenamento, "cdi", situacao)
+        status = "atrasado"
+        motivo = motivo_do_atraso(armazenamento, "cdi", data_atual)
+        detalhe = f"referência esperada {esperada} não chegou; {motivo}"
+    return montar_situacao(armazenamento, "cdi", ultima, status, detalhe)
 
 
-def _situacao_ipca(armazenamento, data_atual):
-    ultima, situacao = _base(armazenamento, "ipca")
+def situacao_do_ipca(armazenamento, data_atual):
+    ultima = armazenamento.ultima_observacao("ipca")
     if ultima is None:
-        return situacao
+        return sem_dados()
 
-    # Regra 4: vigente até a data esperada da próxima divulgação.
-    proxima = ipca_proxima_divulgacao(ultima["referencia"])
-    if data_atual <= proxima:
-        situacao["status"] = "vigente"
-        situacao["detalhe"] = f"próxima divulgação esperada em {proxima.isoformat()}"
+    proxima = proxima_divulgacao_do_ipca(ultima["referencia"]).isoformat()
+    # Vigente até a data esperada da próxima divulgação, inclusive.
+    if data_atual.isoformat() <= proxima:
+        status = "vigente"
+        detalhe = f"próxima divulgação esperada em {proxima}"
     else:
-        situacao["status"] = "atrasado"
-        situacao["detalhe"] = f"divulgação esperada em {proxima.isoformat()} não chegou; " + _motivo_atraso(
-            armazenamento, "ipca", data_atual.isoformat()
-        )
-    return _com_conflitos(armazenamento, "ipca", situacao)
+        status = "atrasado"
+        motivo = motivo_do_atraso(armazenamento, "ipca", data_atual)
+        detalhe = f"divulgação esperada em {proxima} não chegou; {motivo}"
+    return montar_situacao(armazenamento, "ipca", ultima, status, detalhe)
 
 
-def _motivo_atraso(armazenamento, serie, data_coleta):
-    tentativas = armazenamento.tentativas_do_dia(serie, data_coleta)
-    if not tentativas:
-        return f"nenhuma coleta registrada em {data_coleta}"
-    ultima = tentativas[-1]
-    if ultima["erro"]:
-        return f"última coleta falhou ({ultima['erro']})"
+def motivo_do_atraso(armazenamento, serie, data_atual):
+    tentativa = armazenamento.ultima_tentativa(serie, data_atual.isoformat())
+    if tentativa is None:
+        return f"nenhuma coleta registrada em {data_atual.isoformat()}"
+    if tentativa["erro"]:
+        return f"última coleta falhou ({tentativa['erro']})"
     return "a coleta do dia não trouxe a referência esperada"
 
 
-def _com_conflitos(armazenamento, serie, situacao):
-    conflitos = armazenamento.conflitos_da_serie(serie)
-    if conflitos:
-        referencias = ", ".join(sorted({conflito["referencia"] for conflito in conflitos}))
-        situacao["detalhe"] += f"; conflito na fonte para {referencias}, valor guardado mantido"
-    return situacao
+def montar_situacao(armazenamento, serie, observacao, status, detalhe):
+    referencias_em_conflito = sorted(
+        {conflito["referencia"] for conflito in armazenamento.conflitos if conflito["serie"] == serie}
+    )
+    if referencias_em_conflito:
+        detalhe += f"; conflito na fonte para {', '.join(referencias_em_conflito)}, valor guardado mantido"
+    return {
+        "valor": observacao["valor"],
+        "unidade": observacao["unidade"],
+        "referencia": observacao["referencia"],
+        "status": status,
+        "detalhe": detalhe,
+    }
+
+
+def sem_dados():
+    return {
+        "valor": None,
+        "unidade": None,
+        "referencia": None,
+        "status": "sem dados",
+        "detalhe": "nenhuma observação válida guardada",
+    }

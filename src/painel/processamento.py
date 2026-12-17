@@ -1,17 +1,13 @@
-"""Coleta e validação: recebe uma resposta da API e atualiza o armazenamento."""
-
-from .regras import SERIES, validar_observacao
+from .regras import FORMATO_DA_REFERENCIA, motivo_da_rejeicao
 
 
 def processar_resposta(armazenamento, resposta):
-    """Processa uma resposta no formato de exemplos/ e devolve um resumo do que aconteceu."""
-    requisicao = resposta["requisicao"]
-    serie = requisicao["indicador"]
-    data_coleta = requisicao["dataColeta"]
+    serie = resposta["requisicao"]["indicador"]
+    data_coleta = resposta["requisicao"]["dataColeta"]
     status = resposta["status"]
     corpo = resposta.get("corpo")
 
-    if serie not in SERIES:
+    if serie not in FORMATO_DA_REFERENCIA:
         raise ValueError(f"indicador desconhecido: {serie!r}")
 
     resumo = {
@@ -25,45 +21,55 @@ def processar_resposta(armazenamento, resposta):
         "rejeitadas": 0,
     }
 
-    # Regra 5: a falha fica registrada e o que já está guardado não muda.
-    if status != 200:
-        codigo = corpo.get("codigo") if isinstance(corpo, dict) else None
-        resumo["erro"] = codigo or f"HTTP {status}"
-        armazenamento.registrar_tentativa(serie, data_coleta, status, resumo["erro"])
-        return resumo
-    if not isinstance(corpo, list):
-        resumo["erro"] = "RESPOSTA_INVALIDA"
-        armazenamento.registrar_tentativa(serie, data_coleta, status, resumo["erro"])
+    erro = erro_da_resposta(status, corpo)
+    if erro:
+        # A falha fica registrada e o último valor válido continua guardado.
+        armazenamento.registrar_tentativa(serie, data_coleta, status, erro)
+        resumo["erro"] = erro
         return resumo
 
     for observacao in corpo:
-        # Regra 2: observação inválida é rejeitada e não mexe no que está guardado.
-        motivo = validar_observacao(serie, observacao)
-        if motivo:
-            armazenamento.rejeitadas.append(
-                {"serie": serie, "data_coleta": data_coleta, "observacao": observacao, "motivo": motivo}
-            )
-            resumo["rejeitadas"] += 1
-            continue
-
-        # Regra 1: a chave é série + referência.
-        guardada = armazenamento.buscar(serie, observacao["referencia"])
-        if guardada is None:
-            armazenamento.inserir(serie, observacao)
-            resumo["novas"] += 1
-        elif (guardada["valor"], guardada["unidade"]) == (observacao["valor"], observacao["unidade"]):
-            resumo["repetidas"] += 1
-        else:
-            armazenamento.conflitos.append(
-                {
-                    "serie": serie,
-                    "data_coleta": data_coleta,
-                    "referencia": observacao["referencia"],
-                    "guardado": dict(guardada),
-                    "recebido": dict(observacao),
-                }
-            )
-            resumo["conflitos"] += 1
+        resultado = guardar_observacao(armazenamento, serie, data_coleta, observacao)
+        resumo[resultado] += 1
 
     armazenamento.registrar_tentativa(serie, data_coleta, status)
     return resumo
+
+
+def erro_da_resposta(status, corpo):
+    if status != 200:
+        codigo = corpo.get("codigo") if isinstance(corpo, dict) else None
+        return codigo or f"HTTP {status}"
+    if not isinstance(corpo, list):
+        return "RESPOSTA_INVALIDA"
+    return None
+
+
+def guardar_observacao(armazenamento, serie, data_coleta, observacao):
+    motivo = motivo_da_rejeicao(serie, observacao)
+    if motivo:
+        armazenamento.rejeitadas.append(
+            {"serie": serie, "data_coleta": data_coleta, "observacao": observacao, "motivo": motivo}
+        )
+        return "rejeitadas"
+
+    guardada = armazenamento.buscar(serie, observacao["referencia"])
+    if guardada is None:
+        armazenamento.guardar(serie, observacao)
+        return "novas"
+
+    # Repetido: mesma série e referência, com o mesmo valor e unidade.
+    if guardada["valor"] == observacao["valor"] and guardada["unidade"] == observacao["unidade"]:
+        return "repetidas"
+
+    # Mesma referência com outro valor é conflito: fica registrado e o valor guardado não muda.
+    armazenamento.conflitos.append(
+        {
+            "serie": serie,
+            "data_coleta": data_coleta,
+            "referencia": observacao["referencia"],
+            "guardado": dict(guardada),
+            "recebido": dict(observacao),
+        }
+    )
+    return "conflitos"

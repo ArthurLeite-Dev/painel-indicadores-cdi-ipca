@@ -1,33 +1,27 @@
-"""Armazenamento em memória. Nunca apaga nem sobrescreve uma observação válida."""
-
-
 class Armazenamento:
     def __init__(self):
-        self._observacoes = {}  # chave: (série, referência)
+        self.por_chave = {}  # (série, referência) -> observação
         self.tentativas = []
         self.rejeitadas = []
         self.conflitos = []
 
     def buscar(self, serie, referencia):
-        return self._observacoes.get((serie, referencia))
+        return self.por_chave.get((serie, referencia))
 
-    def inserir(self, serie, observacao):
+    def guardar(self, serie, observacao):
         chave = (serie, observacao["referencia"])
-        if chave in self._observacoes:
+        # Uma observação válida nunca é sobrescrita.
+        if chave in self.por_chave:
             raise ValueError(f"observação já guardada: {chave}")
-        self._observacoes[chave] = {
+        self.por_chave[chave] = {
             "referencia": observacao["referencia"],
             "valor": observacao["valor"],
             "unidade": observacao["unidade"],
         }
 
     def observacoes(self, serie):
-        """Observações da série, da referência mais antiga para a mais nova."""
-        return [
-            dict(observacao)
-            for (serie_guardada, _), observacao in sorted(self._observacoes.items())
-            if serie_guardada == serie
-        ]
+        chaves = sorted(chave for chave in self.por_chave if chave[0] == serie)
+        return [dict(self.por_chave[chave]) for chave in chaves]
 
     def ultima_observacao(self, serie):
         observacoes = self.observacoes(serie)
@@ -38,12 +32,10 @@ class Armazenamento:
             {"serie": serie, "data_coleta": data_coleta, "status": status, "erro": erro}
         )
 
-    def tentativas_do_dia(self, serie, data_coleta):
-        return [
+    def ultima_tentativa(self, serie, data_coleta):
+        do_dia = [
             tentativa
             for tentativa in self.tentativas
             if tentativa["serie"] == serie and tentativa["data_coleta"] == data_coleta
         ]
-
-    def conflitos_da_serie(self, serie):
-        return [conflito for conflito in self.conflitos if conflito["serie"] == serie]
+        return do_dia[-1] if do_dia else None

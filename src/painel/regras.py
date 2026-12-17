@@ -1,55 +1,50 @@
-"""Regras de docs/design.md: formato de cada série, valor válido e datas esperadas."""
-
 import math
-import re
 from datetime import date, datetime
 
-# Na simulação, o IPCA é divulgado no dia 10 do mês seguinte ao mês de referência.
-DIA_DIVULGACAO_IPCA = 10
+FORMATO_DA_REFERENCIA = {"cdi": "%Y-%m-%d", "ipca": "%Y-%m"}
 
-SERIES = {
-    "cdi": {"padrao": re.compile(r"\d{4}-\d{2}-\d{2}"), "formato": "%Y-%m-%d"},
-    "ipca": {"padrao": re.compile(r"\d{4}-\d{2}"), "formato": "%Y-%m"},
-}
+# Na simulação, o IPCA sai no dia 10 do mês seguinte ao de referência.
+DIA_DE_DIVULGACAO_DO_IPCA = 10
 
 
-def validar_observacao(serie, observacao):
-    """Regra 2. Devolve None se a observação é válida, ou o motivo da rejeição."""
+def motivo_da_rejeicao(serie, observacao):
     if not isinstance(observacao, dict):
         return "observação não é um objeto"
-
-    regra = SERIES[serie]
-    referencia = observacao.get("referencia")
-    if not isinstance(referencia, str) or not regra["padrao"].fullmatch(referencia):
-        return f"referência fora do formato da série: {referencia!r}"
-    try:
-        datetime.strptime(referencia, regra["formato"])
-    except ValueError:
-        return f"referência não é uma data que existe: {referencia!r}"
-
-    valor = observacao.get("valor")
-    if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor):
-        return f"valor não é numérico: {valor!r}"
-
-    unidade = observacao.get("unidade")
-    if not isinstance(unidade, str) or not unidade.strip():
+    if not referencia_valida(serie, observacao.get("referencia")):
+        return f"referência inválida para {serie}: {observacao.get('referencia')!r}"
+    if not valor_numerico(observacao.get("valor")):
+        return f"valor não é numérico: {observacao.get('valor')!r}"
+    if not unidade_presente(observacao.get("unidade")):
         return "unidade ausente"
-
     return None
 
 
-def cdi_referencia_esperada(data_atual):
-    """Regra 3. A referência esperada do CDI é a própria data da coleta."""
-    return data_atual.isoformat()
+def referencia_valida(serie, referencia):
+    # AAAA-MM-DD no CDI, AAAA-MM no IPCA, e a data precisa existir.
+    formato = FORMATO_DA_REFERENCIA[serie]
+    try:
+        return datetime.strptime(referencia, formato).strftime(formato) == referencia
+    except (TypeError, ValueError):
+        return False
 
 
-def ipca_proxima_divulgacao(referencia):
-    """Regra 4. Data esperada da divulgação do mês seguinte a `referencia` (AAAA-MM).
+def valor_numerico(valor):
+    if isinstance(valor, bool):
+        return False
+    return isinstance(valor, (int, float)) and math.isfinite(valor)
 
-    O IPCA de maio chega em 10 de junho, então o de junho é esperado em 10 de julho.
-    """
+
+def unidade_presente(unidade):
+    return isinstance(unidade, str) and unidade.strip() != ""
+
+
+def referencia_esperada_do_cdi(data):
+    # A coleta de um dia traz o CDI daquele mesmo dia.
+    return data.isoformat()
+
+
+def proxima_divulgacao_do_ipca(referencia):
+    # O IPCA de maio sai em 10/06, então o de junho é esperado em 10/07.
     ano, mes = (int(parte) for parte in referencia.split("-"))
-    mes += 2
-    ano += (mes - 1) // 12
-    mes = (mes - 1) % 12 + 1
-    return date(ano, mes, DIA_DIVULGACAO_IPCA)
+    total_de_meses = ano * 12 + (mes - 1) + 2
+    return date(total_de_meses // 12, total_de_meses % 12 + 1, DIA_DE_DIVULGACAO_DO_IPCA)
