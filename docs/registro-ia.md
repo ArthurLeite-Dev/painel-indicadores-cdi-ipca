@@ -32,3 +32,14 @@
 **Decisão:** aceitei as regras e as duas decisões. Corrigi a retomada para chamar a API uma vez para cada data pendente e acrescentei o custo de cada decisão.
 
 **Como verifiquei:** comparei o design com a página 3 do PDF (contrato) e conferi que a saída esperada bate com o cenário da página 1.
+
+## Etapa 4: exemplos da API
+**O que pedi:** conferir os 3 exemplos contra o anexo do PDF, sem mudar nada.
+
+**O que ele fez:** mostrou os arquivos e escreveu um script que compara cada campo com os valores do anexo. Disse que os três batem.
+
+**O que revisei:** o script comparava os arquivos com valores que a própria IA tinha lido do PDF. Isso não é uma conferência independente, então não aceitei como prova e comparei eu mesmo com a página 3.
+
+**Decisão:** mantive os arquivos como estão e acrescentei um README na pasta explicando o formato.
+
+**Como verifiquei:** comparação manual com o anexo (ver docs/verificacoes-manuais.md).
