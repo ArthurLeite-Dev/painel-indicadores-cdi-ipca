@@ -1,1 +1,5 @@
-{"codigo": "FONTE_INDISPONIVEL", "mensagem": "Tente novamente mais tarde."}
+{
+  "requisicao": {"indicador": "cdi", "dataColeta": "2026-06-11"},
+  "status": 503,
+  "corpo": {"codigo": "FONTE_INDISPONIVEL", "mensagem": "Tente novamente mais tarde."}
+}
