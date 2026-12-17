@@ -38,3 +38,11 @@
 - **Testes (ok):** rodei `python -m unittest -v` na raiz. Os 2 testes passam.
 - **Saída do fim do dia 2 (ok):** rodei `python -m src.painel`. O CDI aparece com 0,04 %, referência 2026-06-10, status atrasado e motivo FONTE_INDISPONIVEL. O IPCA aparece com 0,35 %, referência 2026-05, status vigente. Bate com a tabela de saída esperada do design.
 - **Regras do design no código (ok):** conferi que repetido usa série + referência, que conflito não sobrescreve, que a falha não apaga o último valor e que o status é calculado na consulta.
+
+## Etapa 7: infraestrutura
+
+- **Item 4 do PDF (ok):** provedor, serviços de coleta, dados e painel, acessos, configurações, diagnóstico de falhas, custo inicial e diagrama.
+- **Diagrama (ok):** abri no GitHub e o Mermaid renderizou.
+- **Coerência com o design (problema):** o design trata resposta ilegível como falha da fonte, e a infraestrutura tratava como erro interno.
+- **Reaproveitamento do código (problema):** o documento dizia que as Lambdas eram o código local, mas o armazenamento local é em memória e não há chamada HTTP.
+- **Custo (atenção):** os valores são estimativa e precisam ser conferidos na calculadora da AWS.
