@@ -23,6 +23,8 @@ python -m unittest -v
 
 No Windows, pode ser `py` no lugar de `python`.
 
+Se o comando python não for encontrado, instale o Python em python.org e marque a opção Add Python to PATH na instalação.
+
 ## Saída esperada
 
 `python -m src.painel`:
@@ -55,6 +57,13 @@ Ran 2 tests in 0.010s
 
 OK
 ```
+
+## Como ler o painel
+
+- Valor, unidade e referência: o último dado confiável de cada indicador e a que dia (CDI) ou mês (IPCA) ele se refere.
+- atualizado: o dado esperado para hoje já chegou.
+- atrasado: o dado esperado não chegou, por exemplo porque a fonte ficou fora do ar. O painel continua mostrando o último valor confiável, e a linha de baixo diz o motivo.
+- vigente: o IPCA é mensal. O último valor continua valendo até a próxima divulgação, e a data dela aparece na linha de baixo.
 
 ## Estrutura do repositório
 

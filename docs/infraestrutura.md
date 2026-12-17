@@ -1,6 +1,6 @@
 # Proposta de infraestrutura (Google Cloud)
 
-Escolhi o Google Cloud, que é o provedor que a empresa usa, com serviços gerenciados sem servidor na região de São Paulo (`southamerica-east1`). O volume é muito pequeno: uma coleta de CDI por dia útil e uma de IPCA por mês, mais as novas tentativas. Não faz sentido manter uma máquina ligada para isso.
+Escolhi o Google Cloud, com serviços gerenciados sem servidor na região de São Paulo (`southamerica-east1`). O volume é muito pequeno: uma coleta de CDI por dia útil e uma de IPCA por mês, mais as novas tentativas. Não faz sentido manter uma máquina ligada para isso.
 
 Cada etapa do `docs/design.md` vira um serviço.
 
