@@ -32,3 +32,9 @@
 - **Testes x PDF (ok):** teste 1 cobre o registro repetido e teste 2 cobre a falha do dia 2 com CDI atrasado e IPCA vigente, como pede o item 2.
 - **Falham antes da lógica (ok):** rodei `python -m unittest -v`. Os dois falham com ImportError, porque `src/painel` ainda está vazio.
 - **Teste 1 (problema):** ele não confere que a entrada tinha duas observações iguais. Se o exemplo perder a linha repetida, o teste continua passando.
+
+## Etapa 6: lógica
+
+- **Testes (ok):** rodei `python -m unittest -v` na raiz. Os 2 testes passam.
+- **Saída do fim do dia 2 (ok):** rodei `python -m src.painel`. O CDI aparece com 0,04 %, referência 2026-06-10, status atrasado e motivo FONTE_INDISPONIVEL. O IPCA aparece com 0,35 %, referência 2026-05, status vigente. Bate com a tabela de saída esperada do design.
+- **Regras do design no código (ok):** conferi que repetido usa série + referência, que conflito não sobrescreve, que a falha não apaga o último valor e que o status é calculado na consulta.
