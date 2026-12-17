@@ -120,7 +120,7 @@ Abaixo fica o diário de cada etapa.
 
 **O que ele fez:** criou a página (src/painel/pagina.py), o atalho abrir_painel.bat, a frase (src/painel/frase.py) e a opção --json, cada um em um commit. A frase usa as regras que já existiam para saber a data esperada do CDI e a próxima divulgação do IPCA. Acrescentou três testes em tests/test_extras.py, o docs/iniciativa.md e a seção de extras no README. Por conta própria, acrescentou um .gitattributes para o .bat manter fim de linha do Windows, e atualizou a saída esperada do README desta branch, que passou a ter a frase e 5 testes. Testou o atalho com e sem Python no PATH e conferiu a página numa captura de tela.
 
-**O que revisei:** a preencher depois da minha revisão.
+**O que revisei:** Rodei a página e conferi os valores com o terminal: CDI 0,04% de 10/06/2026 atrasado e IPCA 0,35% de 05/2026 vigente. Achei as datas em formato técnico e o código FONTE_INDISPONIVEL difícil para quem não programa, e pedi para trocar por datas no formato brasileiro e texto simples.
 
 **Decisão:** deixar os extras fora da main, porque não fazem parte do que o case pede. A main só ganha uma seção no README apontando para esta branch.
 
