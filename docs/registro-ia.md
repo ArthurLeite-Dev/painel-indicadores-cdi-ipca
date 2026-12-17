@@ -101,3 +101,14 @@ Abaixo fica o diário de cada etapa.
 **Decisão:** aceitei os três acréscimos e a correção que ele apontou. Completei o plano com a volta de infraestrutura e o evento de teste.
 
 **Como verifiquei:** li o plano contra docs/infraestrutura.md e o item 5 do PDF.
+
+## Etapa 9: troca para Google Cloud e README
+**O que pedi:** trocar a proposta de AWS para Google Cloud, porque na entrevista a empresa comentou que usa Google Cloud, mantendo todas as decisões já tomadas. Também pedi o README completo, com os comandos testados.
+
+**O que ele fez:** refez a infraestrutura e o deploy com Cloud Scheduler, Workflows, Cloud Run, Firestore e IAP. Escreveu o README depois de clonar o repositório numa pasta temporária e rodar os dois comandos. Corrigiu a versão mínima do Python que eu tinha sugerido (3.9) para 3.7, porque o código só depende de date.fromisoformat. Apontou uma dúvida de custo sobre o IAP e o fato de o episódio principal ainda falar em AWS.
+
+**O que revisei:** conferi a premissa do IAP na documentação oficial e ela se confirmou, então troquei o aviso por um fato. Conferi que o README aponta para arquivos que existem.
+
+**Decisão:** aceitei a troca, a versão 3.7 e o cuidado com o Terraform depois de voltar o tráfego. Acrescentei uma nota no episódio principal sobre a troca de provedor.
+
+**Como verifiquei:** documentação do Google Cloud sobre IAP no Cloud Run e os dois comandos do README rodados de novo.
