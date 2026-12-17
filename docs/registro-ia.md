@@ -114,3 +114,14 @@ Abaixo fica o diário de cada etapa.
 **Decisão:** aceitei a troca, a versão 3.7 e o cuidado com o Terraform depois de voltar o tráfego. Acrescentei uma nota no episódio principal sobre a troca de provedor.
 
 **Como verifiquei:** documentação do Google Cloud sobre IAP no Cloud Run e os dois comandos do README rodados de novo.
+
+## Etapa 10: branch de iniciativa
+**O que pedi:** numa branch separada da entrega, quatro extras para a equipe comercial: uma página HTML do painel nas cores da 3A Riva, um atalho de dois cliques no Windows, uma frase pronta para usar com o cliente e uma saída em JSON. Sem mudar a lógica de src/painel nem os dois testes do case, com uma verificação simples para cada extra.
+
+**O que ele fez:** criou a página (src/painel/pagina.py), o atalho abrir_painel.bat, a frase (src/painel/frase.py) e a opção --json, cada um em um commit. A frase usa as regras que já existiam para saber a data esperada do CDI e a próxima divulgação do IPCA. Acrescentou três testes em tests/test_extras.py, o docs/iniciativa.md e a seção de extras no README. Por conta própria, acrescentou um .gitattributes para o .bat manter fim de linha do Windows, e atualizou a saída esperada do README desta branch, que passou a ter a frase e 5 testes. Testou o atalho com e sem Python no PATH e conferiu a página numa captura de tela.
+
+**O que revisei:** a preencher depois da minha revisão.
+
+**Decisão:** deixar os extras fora da main, porque não fazem parte do que o case pede. A main só ganha uma seção no README apontando para esta branch.
+
+**Como verifiquei:** os 5 testes passam nesta branch e os 2 testes do case continuam passando na main. A conferência visual da página e do atalho fica para a minha revisão.

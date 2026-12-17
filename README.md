@@ -44,16 +44,23 @@ Painel no fim de 2026-06-11
 
   CDI: referência esperada 2026-06-11 não chegou; última coleta falhou (FONTE_INDISPONIVEL)
   IPCA: próxima divulgação esperada em 2026-07-10
+
+Para o cliente
+  CDI: O último CDI disponível é 0,04% ao dia, de 10/06/2026. O dado de 11/06 ainda não foi publicado pela fonte.
+  IPCA: O IPCA mais recente é 0,35%, referente a maio de 2026. O próximo deve ser divulgado em 10/07/2026.
 ```
 
 `python -m unittest -v`:
 
 ```
+test_frase_do_cdi_fala_do_atraso (tests.test_extras.TestExtras.test_frase_do_cdi_fala_do_atraso) ... ok
+test_json_tem_as_duas_series (tests.test_extras.TestExtras.test_json_tem_as_duas_series) ... ok
+test_pagina_mostra_as_duas_series (tests.test_extras.TestExtras.test_pagina_mostra_as_duas_series) ... ok
 test_falha_conserva_ultimo_cdi_com_atraso_e_ipca_segue_vigente (tests.test_painel.TestPainel.test_falha_conserva_ultimo_cdi_com_atraso_e_ipca_segue_vigente) ... ok
 test_registro_repetido_nao_duplica_observacao (tests.test_painel.TestPainel.test_registro_repetido_nao_duplica_observacao) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.010s
+Ran 5 tests in 0.010s
 
 OK
 ```
@@ -84,3 +91,18 @@ docs/         documentos do case
 - Verificações manuais de cada etapa: [docs/verificacoes-manuais.md](docs/verificacoes-manuais.md)
 
 Planejei o trabalho antes de começar e usei IA durante o desenvolvimento; o registro está em docs/registro-ia.md.
+
+## Extras desta branch
+
+Esta branch tem extras além do que o case pede. Detalhes em [docs/iniciativa.md](docs/iniciativa.md).
+
+```
+python -m src.painel --html painel.html
+python -m src.painel --json
+```
+
+- `--html painel.html` gera uma página com o painel, que abre direto no navegador.
+- `--json` mostra só o resultado da consulta, em JSON.
+- No Windows, dois cliques em `abrir_painel.bat` geram a página e abrem no navegador.
+- O terminal e a página também mostram uma frase pronta para usar com o cliente.
+- `python -m unittest -v` roda as duas verificações do case e mais três dos extras.
