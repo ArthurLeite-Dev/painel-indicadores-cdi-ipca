@@ -35,6 +35,10 @@ class TestPainel(unittest.TestCase):
             self.processar_resposta(self.armazenamento, carregar_exemplo(nome))
 
     def test_registro_repetido_nao_duplica_observacao(self):
+        entrada_cdi = carregar_exemplo("cdi_2026-06-10_200.json")["corpo"]
+        self.assertEqual(len(entrada_cdi), 2)
+
+        self.processar(DIA_1)
         self.processar(DIA_1)
 
         observacoes = self.armazenamento.observacoes("cdi")
