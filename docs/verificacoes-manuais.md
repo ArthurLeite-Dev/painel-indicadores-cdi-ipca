@@ -26,3 +26,9 @@
 - **Conteúdo x anexo (ok):** abri os 3 arquivos e comparei com a página 3 do PDF. Requisição, status e corpo batem, e o CDI de 2026-06-10 aparece duas vezes.
 - **IPCA no dia 2 (ok):** não existe arquivo de IPCA para 2026-06-11. Isso está certo, porque o PDF diz que no dia 2 só o CDI tem coleta prevista.
 - **Documentação da pasta (problema):** a pasta não explica o formato dos arquivos nem a regra de nomes.
+
+## Etapa 5: verificações automatizadas
+
+- **Testes x PDF (ok):** teste 1 cobre o registro repetido e teste 2 cobre a falha do dia 2 com CDI atrasado e IPCA vigente, como pede o item 2.
+- **Falham antes da lógica (ok):** rodei `python -m unittest -v`. Os dois falham com ImportError, porque `src/painel` ainda está vazio.
+- **Teste 1 (problema):** ele não confere que a entrada tinha duas observações iguais. Se o exemplo perder a linha repetida, o teste continua passando.
