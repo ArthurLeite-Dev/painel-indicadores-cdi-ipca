@@ -8,9 +8,9 @@ Cada etapa do `docs/design.md` vira um serviço.
 |---|---|---|
 | Agendamento | EventBridge Scheduler | Dispara a coleta do CDI todo dia útil e a do IPCA na data do calendário. |
 | Coleta com novas tentativas | Step Functions | Chama a Lambda de coleta. Se falhar, tenta de novo depois de 5, 15 e 45 minutos. |
-| Coleta e validação | Lambda `coleta` | Chama a API fonte, valida e grava. É o código de `src/painel/processamento.py`. |
+| Coleta e validação | Lambda `coleta` | Chama a API fonte, valida e grava. Reaproveita as regras de src/painel; o acesso ao DynamoDB e a chamada HTTP à fonte seriam código novo, mantendo a mesma interface do Armazenamento. |
 | Armazenamento | DynamoDB | Tabela `observacoes` com chave série + referência. Tabela `coletas` com tentativas, rejeitadas e conflitos. |
-| Consulta | API Gateway (HTTP API) + Lambda `consulta` | Lê o DynamoDB e calcula o status na hora. É o código de `src/painel/consulta.py`. |
+| Consulta | API Gateway (HTTP API) + Lambda `consulta` | Lê o DynamoDB e calcula o status na hora. Reaproveita as regras de src/painel; o acesso ao DynamoDB e a chamada HTTP à fonte seriam código novo, mantendo a mesma interface do Armazenamento. |
 | Painel | S3 + CloudFront | Página estática que chama a API de consulta. |
 | Login da equipe | Cognito | Só quem está no grupo da equipe comercial vê o painel. |
 
@@ -79,8 +79,8 @@ O painel nunca chama a API fonte. Se a fonte cair, só a coleta é afetada, e o 
 
 **Métricas.** A Lambda `coleta` publica duas métricas separadas:
 
-- `FalhaDaFonte`: a fonte respondeu erro (503, timeout). O problema está fora do nosso código.
-- `ErroInterno`: exceção no nosso código, ou resposta 200 com conteúdo que não conseguimos ler. O problema está do nosso lado.
+- `FalhaDaFonte`: a fonte respondeu erro (503, timeout) ou mandou uma resposta 200 com conteúdo que não conseguimos ler. O problema está fora do nosso código.
+- `ErroInterno`: exceção no nosso código. O problema está do nosso lado.
 
 Essa separação é o que permite distinguir falha da fonte de problema na versão publicada (ver plano de deploy).
 
