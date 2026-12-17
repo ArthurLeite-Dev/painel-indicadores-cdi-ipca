@@ -53,3 +53,10 @@
 - **Volta à versão anterior (problema):** o alias só desfaz o código das Lambdas. Uma mudança no template, como tabela, parâmetro ou página do painel, não volta trocando o alias.
 - **Checagem com exemplos (problema):** o plano não dizia como a Lambda recebe a resposta gravada no lugar da fonte.
 - **Tabela da infraestrutura (problema):** a linha da consulta citava chamada HTTP à fonte, mas a consulta não chama a fonte.
+
+## Etapa 9: troca para Google Cloud e README
+
+- **Infraestrutura e deploy (ok):** os dois documentos não citam mais AWS e mantêm as decisões anteriores: painel só lê do armazenamento, FalhaDaFonte separada de ErroInterno, volta de versão e checagem com exemplos/.
+- **Diagrama (ok):** abri o infraestrutura.md no GitHub e o Mermaid novo renderizou.
+- **Premissa do IAP (resolvida):** a dúvida era se o IAP funciona direto no Cloud Run sem balanceador. Conferi na documentação do Google Cloud: está em GA desde março de 2026, sem balanceador e sem custo extra, com a condição de os usuários serem da mesma organização.
+- **README (ok):** tem pré-requisitos, os comandos para rodar a solução e as verificações, a saída esperada e onde encontrar o diagrama, a infraestrutura, o deploy e o registro de IA, como pede a entrega do PDF.
