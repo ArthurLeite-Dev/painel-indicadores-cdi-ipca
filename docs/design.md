@@ -96,7 +96,7 @@ No dia 2 do case, só o CDI tem coleta prevista. Isso bate com o anexo do PDF.
 1. A chamada falhou (por exemplo, 503). A coleta registra a tentativa com o erro.
 2. Novas tentativas no mesmo dia, com espera crescente entre elas: 5, 15 e 45 minutos. Depois disso para de tentar naquele dia.
 3. Se todas falharem, a série segue atrasada e é gerado um alerta para o time.
-4. Na próxima execução, a coleta não pede só o dia atual. Ela pede todas as referências que faltam desde a última referência guardada. Assim um dia perdido é recuperado.
+4. Na próxima execução, a coleta descobre quais datas de coleta ficaram sem sucesso desde a última referência guardada e chama a API uma vez para cada uma, porque o contrato só aceita um dataColeta por chamada. Assim um dia perdido é recuperado.
 5. Repetir uma coleta é seguro. Se a fonte mandar de novo algo que já está guardado, a regra 1 trata como repetido.
 
 ## Decisões de arquitetura
@@ -106,9 +106,11 @@ No dia 2 do case, só o CDI tem coleta prevista. Isso bate com o anexo do PDF.
 - **Escolhi:** a coleta grava em um armazenamento próprio e o painel só lê desse armazenamento.
 - **Descartei:** o painel chamar a API da fonte a cada acesso.
 - **Por quê:** no dia 2 a fonte respondeu 503. Se o painel dependesse dela, ficaria sem CDI justo quando a equipe precisa. Lendo do armazenamento, o painel continua no ar e mostra o último valor válido com aviso de atraso. Também evita chamar a fonte a cada acesso.
+- **O que perco:** o painel pode mostrar um valor antigo, e por isso o status de atraso é obrigatório; e passo a manter um armazenamento próprio.
 
 ### Decisão 2: o status é calculado na consulta, não gravado pela coleta
 
 - **Escolhi:** a consulta calcula o status na hora, comparando a última referência guardada com a referência esperada para a data atual.
 - **Descartei:** a coleta gravar um campo de status ("atualizado", "atrasado") depois de cada execução.
 - **Por quê:** se a própria coleta parar de rodar, um status gravado ficaria "atualizado" para sempre. Calculando na consulta, o atraso aparece mesmo sem nenhuma execução da coleta. Isso cobre tanto a falha da fonte quanto a coleta que não rodou.
+- **O que perco:** a consulta precisa conhecer a data atual e o calendário de cada série, então essa regra fica concentrada em um só lugar do código.
