@@ -65,3 +65,14 @@
 **Decisão:** aceitei o código. Não transformei os casos extras em testes, porque o PDF pede duas verificações e quero manter o escopo pedido.
 
 **Como verifiquei:** testes e saída do terminal rodados por mim (ver docs/verificacoes-manuais.md).
+
+## Etapa 7: infraestrutura
+**O que pedi:** uma proposta curta na AWS cobrindo os pontos do item 4, com cada parte do design mapeada para um serviço.
+
+**O que ele fez:** propôs serviços sem servidor (Scheduler, Step Functions, Lambda, DynamoDB, S3 com CloudFront, API Gateway e Cognito), separou as métricas FalhaDaFonte e ErroInterno e estimou o custo em menos de US$ 5 por mês por ambiente. Avisou que os preços não foram consultados.
+
+**O que revisei:** comparei com o design. Ele classificou uma resposta 200 ilegível como erro interno, o contrário da regra 5 do design. Também dizia que as Lambdas eram o código local, sem considerar que o armazenamento local é em memória.
+
+**Decisão:** aceitei a arquitetura. Corrigi a classificação para seguir o design e deixei claro o que é reaproveitado e o que seria código novo. Mantive o custo marcado como estimativa.
+
+**Como verifiquei:** leitura lado a lado com docs/design.md e com src/painel.
