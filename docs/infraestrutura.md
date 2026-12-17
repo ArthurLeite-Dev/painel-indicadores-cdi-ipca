@@ -10,7 +10,7 @@ Cada etapa do `docs/design.md` vira um serviço.
 | Coleta com novas tentativas | Step Functions | Chama a Lambda de coleta. Se falhar, tenta de novo depois de 5, 15 e 45 minutos. |
 | Coleta e validação | Lambda `coleta` | Chama a API fonte, valida e grava. Reaproveita as regras de src/painel; o acesso ao DynamoDB e a chamada HTTP à fonte seriam código novo, mantendo a mesma interface do Armazenamento. |
 | Armazenamento | DynamoDB | Tabela `observacoes` com chave série + referência. Tabela `coletas` com tentativas, rejeitadas e conflitos. |
-| Consulta | API Gateway (HTTP API) + Lambda `consulta` | Lê o DynamoDB e calcula o status na hora. Reaproveita as regras de src/painel; o acesso ao DynamoDB e a chamada HTTP à fonte seriam código novo, mantendo a mesma interface do Armazenamento. |
+| Consulta | API Gateway (HTTP API) + Lambda `consulta` | Lê o DynamoDB e calcula o status na hora. Reaproveita as regras de src/painel; o acesso ao DynamoDB seria código novo, mantendo a mesma interface do Armazenamento. |
 | Painel | S3 + CloudFront | Página estática que chama a API de consulta. |
 | Login da equipe | Cognito | Só quem está no grupo da equipe comercial vê o painel. |
 

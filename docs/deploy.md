@@ -31,11 +31,13 @@ Volto se, depois do deploy, acontecer qualquer um destes:
 
 Não volto se só `FalhaDaFonte` subir. Isso indica problema na fonte, e voltar a versão não resolve.
 
+Se o deploy também mudou o template (tabelas, parâmetros ou a página do painel), trocar o alias não basta. Nesse caso volto com um novo sam deploy a partir do commit anterior do repositório.
+
 ## 5. Checagem: falha da fonte ou problema na versão?
 
 Quando a coleta falha logo depois de um deploy, preciso saber de quem é a culpa.
 
-1. Executo a versão publicada (o alias `hml`) com uma resposta gravada e conhecida no lugar da fonte: os arquivos de `exemplos/`. A execução usa um armazenamento separado, para não misturar com os dados de homologação.
+1. Executo a versão publicada (o alias `hml`) com uma resposta gravada e conhecida no lugar da fonte: os arquivos de `exemplos/`. A execução usa um armazenamento separado, para não misturar com os dados de homologação. A Lambda coleta aceita, num evento de teste, uma resposta já pronta no mesmo formato dos arquivos de exemplos/ (requisicao, status e corpo). Nesse modo ela não chama a fonte.
 2. Comparo o resultado com a saída esperada do fim do dia 2 em `docs/design.md`: CDI 0,04 %, referência 2026-06-10, atrasado; IPCA 0,35 %, referência 2026-05, vigente.
    - **Resultado certo:** o código publicado está bom. O problema é a fonte.
    - **Resultado errado:** o problema é a versão. Volto o alias para a versão anterior.
