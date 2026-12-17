@@ -1,5 +1,19 @@
 # Registro de uso de IA
 
+## Episódio principal
+
+O PDF pede um episódio. Escolhi este porque mostra uma sugestão da IA que contradizia uma decisão minha e que conferi contra o código.
+
+**Contexto dado:** pedi ao Claude Code uma proposta de infraestrutura na AWS a partir do docs/design.md, com diagnóstico de falhas que separasse problema da fonte de problema na versão publicada.
+
+**Sugestão recebida:** separar duas métricas, FalhaDaFonte e ErroInterno, e classificar uma resposta 200 com conteúdo ilegível como ErroInterno. O argumento era que isso costuma ser bug de leitura depois de um deploy.
+
+**Decisão tomada:** aceitei as duas métricas, mas recusei a classificação. A regra 5 do design diz que uma resposta que não dá para ler é falha da fonte. Um bug de leitura no nosso código vira exceção, e exceção já conta como ErroInterno. Mudei a resposta ilegível para FalhaDaFonte.
+
+**Como verifiquei:** abri src/painel/processamento.py. A função erro_da_resposta já trata uma resposta 200 que não é lista como RESPOSTA_INVALIDA e registra como falha da coleta, sem tocar no último valor. A infraestrutura passou a seguir o mesmo critério do código e do design. Rodei os testes de novo e continuaram passando.
+
+Abaixo fica o diário de cada etapa.
+
 ## Etapa 1: estrutura inicial
 **O que pedi:** passei o PDF do case ao Claude Code e pedi só o esqueleto em Python, sem lógica, com pastas separadas para lógica, exemplos da API, testes e documentos.
 
