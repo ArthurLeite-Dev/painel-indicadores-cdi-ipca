@@ -30,58 +30,58 @@ Outra pessoa precisa conseguir entender as decisões, navegar pelo código e exe
 
 ### 1. System design de alto nível (30%)
 
-- [ ] Desenhar o caminho da fonte até o painel.
-- [ ] Mostrar as responsabilidades de coleta, validação, armazenamento e consulta.
-- [ ] Explicar quando cada série é atualizada.
-- [ ] Explicar como a coleta é retomada após falhas.
-- [ ] Justificar duas decisões de arquitetura.
+- [x] Desenhar o caminho da fonte até o painel.
+- [x] Mostrar as responsabilidades de coleta, validação, armazenamento e consulta.
+- [x] Explicar quando cada série é atualizada.
+- [x] Explicar como a coleta é retomada após falhas.
+- [x] Justificar duas decisões de arquitetura.
 
 ### 2. Implementação local (20%)
 
-- [ ] Usar os exemplos do anexo como entradas locais.
-- [ ] Identificar registros repetidos.
-- [ ] Gerar a saída do fim do dia 2.
-- [ ] Para cada série, mostrar: último valor válido, unidade, referência e status de atualização.
-- [ ] A saída pode ser no terminal.
-- [ ] Verificação automatizada 1: o registro repetido não duplica a observação.
-- [ ] Verificação automatizada 2: a falha conserva o último CDI válido com aviso de atraso, e o IPCA segue vigente.
-- [ ] Asserções simples são suficientes.
+- [x] Usar os exemplos do anexo como entradas locais.
+- [x] Identificar registros repetidos.
+- [x] Gerar a saída do fim do dia 2.
+- [x] Para cada série, mostrar: último valor válido, unidade, referência e status de atualização.
+- [x] A saída pode ser no terminal.
+- [x] Verificação automatizada 1: o registro repetido não duplica a observação.
+- [x] Verificação automatizada 2: a falha conserva o último CDI válido com aviso de atraso, e o IPCA segue vigente.
+- [x] Asserções simples são suficientes.
 
 ### 3. Organização do repositório (10%)
 
-- [ ] Repositório próprio.
-- [ ] Linguagem livre, organização proporcional ao tamanho da solução.
-- [ ] Deixar claro onde ficam a lógica, os exemplos da API, as verificações e os documentos.
-- [ ] README com pré-requisitos.
-- [ ] README com comandos para rodar a solução e as verificações a partir de uma cópia do repositório.
-- [ ] Histórico Git com etapas coerentes do trabalho.
+- [x] Repositório próprio.
+- [x] Linguagem livre, organização proporcional ao tamanho da solução.
+- [x] Deixar claro onde ficam a lógica, os exemplos da API, as verificações e os documentos.
+- [x] README com pré-requisitos.
+- [x] README com comandos para rodar a solução e as verificações a partir de uma cópia do repositório.
+- [x] Histórico Git com etapas coerentes do trabalho.
 
 ### 4. Proposta de infraestrutura (15%)
 
-- [ ] Escolher um provedor.
-- [ ] Indicar os serviços que executam a coleta, armazenam os dados e hospedam o painel.
-- [ ] Explicar como tratar acessos.
-- [ ] Explicar como tratar configurações.
-- [ ] Explicar como diagnosticar falhas.
-- [ ] Estimar o custo inicial.
-- [ ] Formato: diagrama anotado ou lista curta.
+- [x] Escolher um provedor.
+- [x] Indicar os serviços que executam a coleta, armazenam os dados e hospedam o painel.
+- [x] Explicar como tratar acessos.
+- [x] Explicar como tratar configurações.
+- [x] Explicar como diagnosticar falhas.
+- [x] Estimar o custo inicial.
+- [x] Formato: diagrama anotado ou lista curta.
 
 ### 5. Planejamento de deploy (15%)
 
-- [ ] Sequência de publicação em homologação.
-- [ ] O que preparar, o que publicar e o que verificar.
-- [ ] Quando voltar à versão anterior.
-- [ ] Uma checagem que ajude a distinguir falha da fonte de problema na versão publicada.
+- [x] Sequência de publicação em homologação.
+- [x] O que preparar, o que publicar e o que verificar.
+- [x] Quando voltar à versão anterior.
+- [x] Uma checagem que ajude a distinguir falha da fonte de problema na versão publicada.
 
 ### 6. Uso de IA (10%)
 
-- [ ] Registrar um episódio de uso de IA.
-- [ ] Incluir o contexto dado, a sugestão recebida, a decisão tomada e como verifiquei com o código ou com o cenário.
+- [x] Registrar um episódio de uso de IA.
+- [x] Incluir o contexto dado, a sugestão recebida, a decisão tomada e como verifiquei com o código ou com o cenário.
 
 ## Entrega
 
 - [ ] Enviar o link do repositório com acesso para avaliação.
-- [ ] O README deve indicar onde estão o diagrama, a proposta de infraestrutura, o plano de deploy e o registro de IA.
+- [x] O README deve indicar onde estão o diagrama, a proposta de infraestrutura, o plano de deploy e o registro de IA.
 - Tempo sugerido: 2 a 3 horas.
 - A execução exigida é local.
 
