@@ -3,6 +3,7 @@
 Uso, na raiz do repositório:
   python -m src.painel                       saída no terminal
   python -m src.painel --html painel.html    também gera a página HTML
+  python -m src.painel --json                só o resultado da consulta, em JSON
 """
 
 import argparse
@@ -87,6 +88,7 @@ def ler_opcoes(argumentos):
         description="Mostra o painel de CDI e IPCA a partir dos exemplos da API.",
     )
     leitor.add_argument("--html", metavar="ARQUIVO", help="também gera uma página HTML neste arquivo")
+    leitor.add_argument("--json", action="store_true", help="mostra só o resultado da consulta, em JSON")
     return leitor.parse_args(argumentos)
 
 
@@ -94,15 +96,19 @@ def main(argumentos=None):
     opcoes = ler_opcoes(argumentos)
     painel, ultimo_dia, linhas = processar_exemplos()
 
-    for linha in linhas:
-        print(linha)
-    imprimir_painel(painel, ultimo_dia)
+    if opcoes.json:
+        print(json.dumps(painel, ensure_ascii=False, indent=2))
+    else:
+        for linha in linhas:
+            print(linha)
+        imprimir_painel(painel, ultimo_dia)
 
     if opcoes.html:
         caminho = Path(opcoes.html)
         caminho.write_text(gerar_pagina(painel, ultimo_dia, datetime.now()), encoding="utf-8")
-        print()
-        print(f"Página gerada em {caminho}")
+        if not opcoes.json:
+            print()
+            print(f"Página gerada em {caminho}")
 
 
 if __name__ == "__main__":
