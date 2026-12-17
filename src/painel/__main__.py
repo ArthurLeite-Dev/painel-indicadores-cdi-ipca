@@ -1,13 +1,18 @@
 """Processa exemplos/ dia por dia e mostra o painel no fim do último dia.
 
-Uso, na raiz do repositório: python -m src.painel
+Uso, na raiz do repositório:
+  python -m src.painel                       saída no terminal
+  python -m src.painel --html painel.html    também gera a página HTML
 """
 
+import argparse
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from . import Armazenamento, consultar, processar_resposta
+from .formato import numero_br
+from .pagina import gerar_pagina
 
 PASTA_EXEMPLOS = Path(__file__).resolve().parents[2] / "exemplos"
 
@@ -21,6 +26,23 @@ def carregar_respostas_por_dia():
     return dict(sorted(por_dia.items()))
 
 
+def processar_exemplos():
+    """Devolve o painel no fim do último dia, esse dia e as linhas do processamento."""
+    armazenamento = Armazenamento()
+    respostas_por_dia = carregar_respostas_por_dia()
+    linhas = []
+
+    for numero, (dia, respostas) in enumerate(respostas_por_dia.items(), start=1):
+        linhas.append(f"Dia {numero} ({dia})")
+        for nome, resposta in respostas:
+            resumo = processar_resposta(armazenamento, resposta)
+            linhas.append("  " + descrever_resumo(nome, resumo))
+        linhas.append("")
+
+    ultimo_dia = date.fromisoformat(max(respostas_por_dia))
+    return consultar(armazenamento, ultimo_dia), ultimo_dia, linhas
+
+
 def descrever_resumo(nome, resumo):
     if resumo["erro"]:
         return f"{nome}: falha {resumo['erro']} (HTTP {resumo['status']}), último valor mantido"
@@ -32,10 +54,6 @@ def descrever_resumo(nome, resumo):
     return f"{nome}: " + ", ".join(partes)
 
 
-def formatar_valor(valor):
-    return "-" if valor is None else str(valor).replace(".", ",")
-
-
 def imprimir_painel(painel, data_atual):
     print(f"Painel no fim de {data_atual.isoformat()}")
     linhas = [("Série", "Valor", "Unidade", "Referência", "Status")]
@@ -43,7 +61,7 @@ def imprimir_painel(painel, data_atual):
         linhas.append(
             (
                 serie.upper(),
-                formatar_valor(situacao["valor"]),
+                numero_br(situacao["valor"]),
                 situacao["unidade"] or "-",
                 situacao["referencia"] or "-",
                 situacao["status"],
@@ -58,19 +76,28 @@ def imprimir_painel(painel, data_atual):
         print(f"  {serie.upper()}: {situacao['detalhe']}")
 
 
-def main():
-    armazenamento = Armazenamento()
-    respostas_por_dia = carregar_respostas_por_dia()
+def ler_opcoes(argumentos):
+    leitor = argparse.ArgumentParser(
+        prog="python -m src.painel",
+        description="Mostra o painel de CDI e IPCA a partir dos exemplos da API.",
+    )
+    leitor.add_argument("--html", metavar="ARQUIVO", help="também gera uma página HTML neste arquivo")
+    return leitor.parse_args(argumentos)
 
-    for numero, (dia, respostas) in enumerate(respostas_por_dia.items(), start=1):
-        print(f"Dia {numero} ({dia})")
-        for nome, resposta in respostas:
-            resumo = processar_resposta(armazenamento, resposta)
-            print("  " + descrever_resumo(nome, resumo))
+
+def main(argumentos=None):
+    opcoes = ler_opcoes(argumentos)
+    painel, ultimo_dia, linhas = processar_exemplos()
+
+    for linha in linhas:
+        print(linha)
+    imprimir_painel(painel, ultimo_dia)
+
+    if opcoes.html:
+        caminho = Path(opcoes.html)
+        caminho.write_text(gerar_pagina(painel, ultimo_dia, datetime.now()), encoding="utf-8")
         print()
-
-    ultimo_dia = date.fromisoformat(max(respostas_por_dia))
-    imprimir_painel(consultar(armazenamento, ultimo_dia), ultimo_dia)
+        print(f"Página gerada em {caminho}")
 
 
 if __name__ == "__main__":
