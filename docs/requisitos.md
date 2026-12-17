@@ -6,6 +6,10 @@ Lista do que o PDF do case pede, item por item.
 
 Uma equipe comercial consulta CDI e IPCA antes de conversar com clientes. Preciso propor a arquitetura do painel e implementar a lógica que determina o último valor confiável de cada indicador.
 
+## Critério geral da entrega
+
+Outra pessoa precisa conseguir entender as decisões, navegar pelo código e executar as verificações.
+
 ## Cenário
 
 - O CDI tem referência diária.
@@ -136,3 +140,4 @@ O PDF não define estas regras. Preciso decidir cada uma e registrar a decisão.
 2. **O que é um valor válido.** Falta decidir o que uma observação precisa ter para ser aceita: formato da referência de acordo com a série, valor numérico, unidade preenchida. Também o que fazer com uma observação inválida.
 3. **Quando o CDI está atrasado.** No dia 2 já se esperava o CDI de 11/06/2026 e a coleta deu 503. Falta decidir a regra geral: comparar a última referência guardada com a referência esperada para a data da coleta.
 4. **Quando o IPCA está vigente.** No dia 2 não se espera um novo IPCA, e o de maio de 2026 continua valendo. Falta decidir até quando uma referência mensal continua vigente antes de virar atraso.
+5. **O que acontece quando a coleta falha.** No dia 2 a fonte respondeu 503. Falta decidir como a falha fica registrada sem apagar nem sobrescrever o último valor válido, e como a coleta é retomada depois.
