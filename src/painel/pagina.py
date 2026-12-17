@@ -1,7 +1,9 @@
+from datetime import date
 from html import escape
 
 from .formato import data_br, numero_br
 from .frase import frase_para_cliente
+from .regras import proxima_divulgacao_do_ipca, referencia_esperada_do_cdi
 
 ESTILO = """
 :root {
@@ -92,8 +94,8 @@ def cartao(serie, situacao, data_atual):
     classe_do_selo = "selo selo-" + status.replace(" ", "-")
     valor = numero_br(situacao["valor"])
     unidade = escape(situacao["unidade"] or "")
-    referencia = escape(situacao["referencia"] or "-")
-    motivo = escape(situacao["detalhe"])
+    referencia = escape(referencia_br(situacao["referencia"]))
+    motivo = escape(motivo_simples(serie, situacao, data_atual))
     frase = escape(frase_para_cliente(serie, situacao, data_atual))
     return f"""<article class="cartao">
 <div class="topo"><h2>{escape(serie.upper())}</h2><span class="{classe_do_selo}">{escape(status)}</span></div>
@@ -102,3 +104,41 @@ def cartao(serie, situacao, data_atual):
 <p class="motivo">{motivo}</p>
 <p class="cliente"><span>Para o cliente</span>{frase}</p>
 </article>"""
+
+
+def referencia_br(referencia):
+    if referencia is None:
+        return "-"
+    partes = referencia.split("-")
+    return "/".join(reversed(partes))
+
+
+def motivo_simples(serie, situacao, data_atual):
+    # Texto para quem não programa, montado a partir do status e do detalhe da consulta.
+    status = situacao["status"]
+    if status == "sem dados":
+        return "Ainda não há dado confiável."
+    if status == "atualizado":
+        return "O dado esperado para hoje já chegou."
+
+    if serie == "cdi":
+        esperada = data_br(date.fromisoformat(referencia_esperada_do_cdi(data_atual)))
+        faltou = f"O dado de {esperada} não chegou"
+    else:
+        proxima = data_br(proxima_divulgacao_do_ipca(situacao["referencia"]))
+        if status == "vigente":
+            return f"Vale até a próxima divulgação, prevista para {proxima}."
+        faltou = f"A divulgação prevista para {proxima} não chegou"
+
+    detalhe = situacao["detalhe"]
+    if "FONTE_INDISPONIVEL" in detalhe:
+        texto = f"{faltou} porque a fonte estava fora do ar."
+    elif "falhou" in detalhe:
+        texto = f"{faltou} porque a coleta deu erro."
+    elif "nenhuma coleta registrada" in detalhe:
+        texto = f"{faltou} porque a coleta do dia não rodou."
+    else:
+        texto = f"{faltou}."
+    if "conflito" in detalhe:
+        texto += " A fonte mandou um valor diferente para um dado já guardado, e o primeiro foi mantido."
+    return texto
