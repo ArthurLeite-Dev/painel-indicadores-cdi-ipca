@@ -43,3 +43,14 @@
 **Decisão:** mantive os arquivos como estão e acrescentei um README na pasta explicando o formato.
 
 **Como verifiquei:** comparação manual com o anexo (ver docs/verificacoes-manuais.md).
+
+## Etapa 5: verificações automatizadas
+**O que pedi:** as duas verificações do PDF com unittest, usando os exemplos como entrada, antes de existir a lógica.
+
+**O que ele fez:** escreveu os dois testes e definiu os nomes da interface que a lógica vai ter que seguir: `Armazenamento`, `processar_resposta` e `consultar`. Rodou e mostrou os dois falhando.
+
+**O que revisei:** li cada asserção. O teste 1 só olhava o resultado final e não a entrada. Ele passaria mesmo se o exemplo não tivesse o registro repetido.
+
+**Decisão:** aceitei a interface e o teste 2. No teste 1, acrescentei uma checagem da entrada e um reprocessamento do dia 1, para provar também que repetir a coleta não duplica nada (regra do design).
+
+**Como verifiquei:** rodei os testes e conferi que continuam falhando só pela falta da lógica.
