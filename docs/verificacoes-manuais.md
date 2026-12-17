@@ -20,3 +20,9 @@
 - **Saída esperada x cenário (ok):** a tabela do fim do dia 2 bate com o PDF. CDI 0,04% de 2026-06-10 atrasado, IPCA 0,35% de 2026-05 vigente.
 - **Retomada x contrato da API (problema):** o texto diz que a coleta pede todas as referências que faltam, mas a API só recebe um dataColeta por chamada.
 - **Decisões (problema):** cada decisão mostra a alternativa descartada, mas não o que se perde com a escolha.
+
+## Etapa 4: exemplos da API
+
+- **Conteúdo x anexo (ok):** abri os 3 arquivos e comparei com a página 3 do PDF. Requisição, status e corpo batem, e o CDI de 2026-06-10 aparece duas vezes.
+- **IPCA no dia 2 (ok):** não existe arquivo de IPCA para 2026-06-11. Isso está certo, porque o PDF diz que no dia 2 só o CDI tem coleta prevista.
+- **Documentação da pasta (problema):** a pasta não explica o formato dos arquivos nem a regra de nomes.
