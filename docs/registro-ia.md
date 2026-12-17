@@ -12,6 +12,8 @@ O PDF pede um episódio. Escolhi este porque mostra uma sugestão da IA que cont
 
 **Como verifiquei:** abri src/painel/processamento.py. A função erro_da_resposta já trata uma resposta 200 que não é lista como RESPOSTA_INVALIDA e registra como falha da coleta, sem tocar no último valor. A infraestrutura passou a seguir o mesmo critério do código e do design. Rodei os testes de novo e continuaram passando.
 
+Depois troquei o provedor da proposta para Google Cloud (ver etapa 9). A separação entre FalhaDaFonte e ErroInterno e este critério continuaram iguais.
+
 Abaixo fica o diário de cada etapa.
 
 ## Etapa 1: estrutura inicial

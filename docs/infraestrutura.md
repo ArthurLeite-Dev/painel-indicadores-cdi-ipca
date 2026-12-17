@@ -108,4 +108,4 @@ Estimativa minha para um ambiente, em `southamerica-east1`, com o volume do case
 
 Faixa estimada: **de US$ 0 a US$ 5 por mês por ambiente**. Com homologação e produção, até US$ 10.
 
-Uma premissa pesa no valor: o IAP ligado direto no Cloud Run. Se for preciso colocar um balanceador de carga HTTPS na frente para usar o IAP, ele sozinho custa algo como US$ 20 por mês por ambiente.
+O IAP fica ligado direto no Cloud Run, sem balanceador de carga. Esse modo está em GA desde março de 2026 e não tem custo extra. A condição é que os usuários sejam da mesma organização do Google, o que vale para a equipe comercial.
