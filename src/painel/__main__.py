@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import Armazenamento, consultar, processar_resposta
 from .formato import numero_br
+from .frase import frase_para_cliente
 from .pagina import gerar_pagina
 
 PASTA_EXEMPLOS = Path(__file__).resolve().parents[2] / "exemplos"
@@ -74,6 +75,10 @@ def imprimir_painel(painel, data_atual):
     print()
     for serie, situacao in painel.items():
         print(f"  {serie.upper()}: {situacao['detalhe']}")
+    print()
+    print("Para o cliente")
+    for serie, situacao in painel.items():
+        print(f"  {serie.upper()}: {frase_para_cliente(serie, situacao, data_atual)}")
 
 
 def ler_opcoes(argumentos):

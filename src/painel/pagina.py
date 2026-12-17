@@ -1,6 +1,7 @@
 from html import escape
 
 from .formato import data_br, numero_br
+from .frase import frase_para_cliente
 
 ESTILO = """
 :root {
@@ -36,6 +37,8 @@ main { max-width: 900px; margin: 0 auto; padding: 24px 32px; }
 .unidade { font-size: 18px; font-weight: 400; }
 .referencia { margin: 0 0 12px; }
 .motivo { margin: 0; font-size: 14px; }
+.cliente { margin: 16px 0 0; padding-left: 12px; border-left: 3px solid var(--destaque); }
+.cliente span { display: block; font-size: 12px; color: var(--destaque); margin-bottom: 2px; }
 .legenda { margin-top: 24px; font-size: 14px; }
 .legenda h2 { font-size: 15px; color: var(--destaque); margin: 0 0 8px; }
 .legenda ul { margin: 0; padding-left: 20px; }
@@ -50,7 +53,7 @@ LEGENDA = [
 
 
 def gerar_pagina(painel, data_atual, gerado_em):
-    cartoes = "\n".join(cartao(serie, situacao) for serie, situacao in painel.items())
+    cartoes = "\n".join(cartao(serie, situacao, data_atual) for serie, situacao in painel.items())
     legenda = "\n".join(
         f"<li><strong>{escape(status)}</strong>: {escape(texto)}</li>" for status, texto in LEGENDA
     )
@@ -84,16 +87,18 @@ def gerar_pagina(painel, data_atual, gerado_em):
 """
 
 
-def cartao(serie, situacao):
+def cartao(serie, situacao, data_atual):
     status = situacao["status"]
     classe_do_selo = "selo selo-" + status.replace(" ", "-")
     valor = numero_br(situacao["valor"])
     unidade = escape(situacao["unidade"] or "")
     referencia = escape(situacao["referencia"] or "-")
     motivo = escape(situacao["detalhe"])
+    frase = escape(frase_para_cliente(serie, situacao, data_atual))
     return f"""<article class="cartao">
 <div class="topo"><h2>{escape(serie.upper())}</h2><span class="{classe_do_selo}">{escape(status)}</span></div>
 <p class="valor">{valor} <span class="unidade">{unidade}</span></p>
 <p class="referencia">Referência: {referencia}</p>
 <p class="motivo">{motivo}</p>
+<p class="cliente"><span>Para o cliente</span>{frase}</p>
 </article>"""
