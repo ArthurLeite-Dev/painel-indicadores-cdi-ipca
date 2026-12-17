@@ -21,3 +21,14 @@
 **Decisão:** mantive o formato de checklist, porque vou usá-lo na conferência final. Acrescentei o critério e a quinta regra.
 
 **Como verifiquei:** leitura lado a lado com o PDF (ver docs/verificacoes-manuais.md).
+
+## Etapa 3: design
+**O que pedi:** defini as cinco regras (repetido, válido, atrasado, vigente e falha) e pedi um documento com o caminho dos dados, quando cada série atualiza, como a coleta retoma, duas decisões justificadas e um diagrama.
+
+**O que ele fez:** escreveu as regras com exemplos do cenário e uma tabela com a saída esperada do dia 2. Desenhou o diagrama e propôs as duas decisões: o painel lê do armazenamento, e o status é calculado na consulta. Escolheu sozinho alguns detalhes, como a data da próxima divulgação do IPCA e o intervalo entre tentativas, e avisou quais eram.
+
+**O que revisei:** conferi a retomada contra o contrato da API. Ele escreveu que a coleta pede todas as referências que faltam, mas a API só aceita uma data de coleta por chamada. Também notei que as decisões não diziam o custo de cada escolha.
+
+**Decisão:** aceitei as regras e as duas decisões. Corrigi a retomada para chamar a API uma vez para cada data pendente e acrescentei o custo de cada decisão.
+
+**Como verifiquei:** comparei o design com a página 3 do PDF (contrato) e conferi que a saída esperada bate com o cenário da página 1.
