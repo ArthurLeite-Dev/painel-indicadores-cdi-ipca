@@ -54,3 +54,14 @@
 **Decisão:** aceitei a interface e o teste 2. No teste 1, acrescentei uma checagem da entrada e um reprocessamento do dia 1, para provar também que repetir a coleta não duplica nada (regra do design).
 
 **Como verifiquei:** rodei os testes e conferi que continuam falhando só pela falta da lógica.
+
+## Etapa 6: lógica
+**O que pedi:** a lógica seguindo o design e a interface dos testes, com uma saída no terminal. Depois pedi uma revisão para o código ficar mais fácil de ler, com funções curtas e comentários só onde explicam uma regra.
+
+**O que ele fez:** separou o código em regras, processamento, armazenamento e consulta. Na revisão, quebrou a validação em uma função por campo e tirou abstrações que não ajudavam. Comparou a saída antes e depois da revisão com um script de casos extras (conflito, erro 500, data inválida, virada de ano).
+
+**O que revisei:** rodei os testes e o comando eu mesmo e conferi a saída contra o design. Li cada arquivo procurando as cinco regras.
+
+**Decisão:** aceitei o código. Não transformei os casos extras em testes, porque o PDF pede duas verificações e quero manter o escopo pedido.
+
+**Como verifiquei:** testes e saída do terminal rodados por mim (ver docs/verificacoes-manuais.md).
