@@ -84,3 +84,6 @@ docs/         documentos do case
 - Verificações manuais de cada etapa: [docs/verificacoes-manuais.md](docs/verificacoes-manuais.md)
 
 Planejei o trabalho antes de começar e usei IA durante o desenvolvimento; o registro está em docs/registro-ia.md.
+
+## Extras
+Na branch `iniciativa` há uma proposta extra, separada do que o case pede: uma página do painel nas cores da 3A Riva, um atalho para abrir com dois cliques no Windows, uma frase pronta para a equipe comercial e uma saída em JSON. Detalhes em docs/iniciativa.md dessa branch.
