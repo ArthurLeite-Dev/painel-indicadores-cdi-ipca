@@ -12,3 +12,11 @@
 - **Cobertura do PDF (problema):** li o requisitos.md ao lado das 3 páginas do PDF. Os 6 entregáveis, os pesos, a entrega e o contrato da API estão completos. Faltou a frase de abertura da página 2, que diz que outra pessoa precisa entender as decisões, navegar pelo código e executar as verificações.
 - **Contrato da API (ok):** endpoint, parâmetros e as 3 respostas batem com a página 3.
 - **Regras a definir (problema):** estão listadas as regras de repetido, válido, atrasado e vigente. Faltou a regra do que fazer quando a coleta falha.
+
+## Etapa 3: design
+
+- **Item 1 do PDF (ok):** o design tem o caminho com coleta, validação, armazenamento e consulta, explica quando cada série atualiza e como a coleta é retomada, e justifica duas decisões.
+- **Diagrama (ok):** abri o design.md no GitHub e o Mermaid renderizou.
+- **Saída esperada x cenário (ok):** a tabela do fim do dia 2 bate com o PDF. CDI 0,04% de 2026-06-10 atrasado, IPCA 0,35% de 2026-05 vigente.
+- **Retomada x contrato da API (problema):** o texto diz que a coleta pede todas as referências que faltam, mas a API só recebe um dataColeta por chamada.
+- **Decisões (problema):** cada decisão mostra a alternativa descartada, mas não o que se perde com a escolha.
