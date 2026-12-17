@@ -76,3 +76,14 @@
 **Decisão:** aceitei a arquitetura. Corrigi a classificação para seguir o design e deixei claro o que é reaproveitado e o que seria código novo. Mantive o custo marcado como estimativa.
 
 **Como verifiquei:** leitura lado a lado com docs/design.md e com src/painel.
+
+## Etapa 8: deploy
+**O que pedi:** o plano de publicação em homologação, com critério de volta e a checagem que separa falha da fonte de problema na versão, usando os exemplos gravados.
+
+**O que ele fez:** montou os passos e acrescentou por conta própria três coisas: anotar a versão no ar antes do deploy, usar um alias para voltar sem novo deploy e rodar a checagem num armazenamento separado. Também apontou um erro na frase que eu tinha pedido para a infraestrutura.
+
+**O que revisei:** a volta pelo alias só cobre o código. Uma mudança de infraestrutura não voltaria. E a checagem não dizia como a resposta gravada chega na Lambda.
+
+**Decisão:** aceitei os três acréscimos e a correção que ele apontou. Completei o plano com a volta de infraestrutura e o evento de teste.
+
+**Como verifiquei:** li o plano contra docs/infraestrutura.md e o item 5 do PDF.
